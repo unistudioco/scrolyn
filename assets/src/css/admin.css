@@ -1,0 +1,160 @@
+/*
+ * Scrolyn → Settings (wp-admin). The screen sits in the normal admin shell
+ * (menu, bar and footer are untouched) and has its own UI: a header, rounded
+ * cards, two-column rows, filled fields, a pill switch. Every rule is scoped
+ * under .scrolyn-admin (a body class Admin\SettingsPage adds), so nothing reaches
+ * the rest of wp-admin. The same file serves any page an add-on puts under the
+ * Scrolyn menu: its page calls SettingsPage::enqueue_styles(), which adds
+ * the body class too (the admin kit, js/admin-kit.js).
+ *
+ * The tokens are one design system's light values, copied unchanged. The
+ * screen is light only, whatever the admin colour scheme: the schemes recolour
+ * the menu and the bar, not this content. The font is the system stack, so
+ * the screen loads nothing from outside the site.
+ */
+
+.scrolyn-admin {
+	--scrolyn-admin-bg: #f7f5f2;
+	--scrolyn-admin-surface: #ffffff;
+	--scrolyn-admin-raised: #ffffff;
+	--scrolyn-admin-line: #dfdcd8;
+	--scrolyn-admin-line-strong: #c6c1bc;
+	--scrolyn-admin-field: rgb(126 119 112 / .10);
+	--scrolyn-admin-field-hover: rgb(126 119 112 / .32);
+	--scrolyn-admin-fg: #1d1919;
+	--scrolyn-admin-muted: #5a5651;
+	--scrolyn-admin-faint: #7e7770;
+	--scrolyn-admin-accent: #2065f5;
+	--scrolyn-admin-accent-ink: #2065f5;
+	--scrolyn-admin-accent-fg: #ffffff;
+	--scrolyn-admin-accent-soft: #e5edfe;
+	--scrolyn-admin-warn: #b15223;
+	--scrolyn-admin-danger: #8e1b34;
+	--scrolyn-admin-danger-soft: #f8e1e5;
+	--scrolyn-admin-danger-on-soft: #8e1b34;
+	--scrolyn-admin-done: #2e7d4f;
+	--scrolyn-admin-shadow-pop: 0 2px 6px rgb(29 25 25 / .06), 0 18px 48px -12px rgb(29 25 25 / .24);
+	--scrolyn-admin-shadow-card: 0 1px 2px rgb(29 25 25 / .04);
+	--scrolyn-admin-shadow-tile: 0 3px 6px -4px #00000036;
+	--scrolyn-admin-r: 12px;
+	--scrolyn-admin-r-card: 16px;
+	--scrolyn-admin-r-field: 9px;
+	--scrolyn-admin-ease: cubic-bezier(.22, .9, .24, 1);
+	--scrolyn-admin-font-head: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--scrolyn-admin-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--scrolyn-admin-col: 760px;
+	background: var(--scrolyn-admin-bg);
+}
+
+.scrolyn-admin [x-cloak] { display: none !important; }
+
+/* The page: the content column is cream, the admin chrome is not touched. */
+.scrolyn-admin .scrolyn-admin-wrap {
+	max-width: var(--scrolyn-admin-col);
+	margin: 24px auto 120px;
+	padding: 0 20px;
+	color: var(--scrolyn-admin-fg);
+	font: 400 14px/1.55 var(--scrolyn-admin-font-body);
+	-webkit-font-smoothing: antialiased;
+}
+.scrolyn-admin .scrolyn-admin-wrap *, .scrolyn-admin .scrolyn-admin-wrap *::before, .scrolyn-admin .scrolyn-admin-wrap *::after { box-sizing: border-box; }
+.scrolyn-admin .scrolyn-admin-wrap h2, .scrolyn-admin .scrolyn-admin-wrap h3, .scrolyn-admin .scrolyn-admin-wrap p { margin: 0; padding: 0; }
+.scrolyn-admin .scrolyn-admin-wrap h2, .scrolyn-admin .scrolyn-admin-wrap h3 { color: var(--scrolyn-admin-fg); font-family: var(--scrolyn-admin-font-head); }
+
+.scrolyn-admin .scrolyn-ic { width: var(--scrolyn-is, 18px); height: var(--scrolyn-is, 18px); flex: none; display: inline-block; vertical-align: middle; }
+
+/* Header: the mark, the name and what this is; Get Pro and Save on the right. */
+.scrolyn-admin .scrolyn-shead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 22px; }
+.scrolyn-admin .scrolyn-shead-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.scrolyn-admin .scrolyn-shead h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.scrolyn-admin .scrolyn-smark { width: 34px; height: 34px; display: block; flex: none; line-height: 0; }
+.scrolyn-admin .scrolyn-smark .scrolyn-logo { display: block; width: 100%; height: 100%; }
+.scrolyn-admin .scrolyn-shead-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+@media ( min-width: 783px ) { .scrolyn-admin .scrolyn-shead-acts { flex: none; flex-wrap: nowrap; } }
+
+/* Cards: a title, then rows of label and help (left) and control (right). */
+.scrolyn-admin .scrolyn-scard { background: var(--scrolyn-admin-surface); border: 1px solid var(--scrolyn-admin-line); border-radius: var(--scrolyn-admin-r-card); padding: 6px 22px; margin-bottom: 16px; box-shadow: var(--scrolyn-admin-shadow-card); }
+.scrolyn-admin .scrolyn-scard-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 0 6px; }
+.scrolyn-admin .scrolyn-scard-h h3 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.scrolyn-admin .scrolyn-scard-intro { color: var(--scrolyn-admin-muted); font-size: 12.5px; line-height: 1.5; margin-top: 2px; }
+.scrolyn-admin .scrolyn-srow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 8px 28px; align-items: start; padding: 16px 0; border-top: 1px solid var(--scrolyn-admin-line); }
+.scrolyn-admin .scrolyn-scard-h + .scrolyn-srow { border-top: 0; }
+.scrolyn-admin .scrolyn-srow-l { min-width: 0; }
+.scrolyn-admin .scrolyn-slabel { display: block; font: 600 13.5px/1.35 var(--scrolyn-admin-font-head); color: var(--scrolyn-admin-fg); }
+.scrolyn-admin .scrolyn-shelp { color: var(--scrolyn-admin-muted); font-size: 12.5px; line-height: 1.5; margin-top: 3px; }
+.scrolyn-admin .scrolyn-srow-c { display: grid; gap: 8px; justify-items: stretch; min-width: 0; }
+.scrolyn-admin .scrolyn-serr { font-size: 12.5px; color: var(--scrolyn-admin-danger-on-soft); background: var(--scrolyn-admin-danger-soft); border-radius: 8px; padding: 6px 9px; }
+
+/* Fields: filled, borderless. wp-admin styles inputs by type, so these rules
+   are a little more specific than core's. */
+.scrolyn-admin .scrolyn-admin-wrap input.scrolyn-input { width: 100%; min-height: 34px; height: auto; margin: 0; padding: 6px 10px; background: var(--scrolyn-admin-field); color: var(--scrolyn-admin-fg); border: 0; border-radius: var(--scrolyn-admin-r-field); box-shadow: none; font: 500 13.5px/1.4 var(--scrolyn-admin-font-body); }
+.scrolyn-admin .scrolyn-admin-wrap input.scrolyn-input:hover { box-shadow: inset 0 0 0 1px var(--scrolyn-admin-field-hover); }
+.scrolyn-admin .scrolyn-admin-wrap input.scrolyn-input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--scrolyn-admin-accent), 0 0 0 3px var(--scrolyn-admin-accent-soft); }
+.scrolyn-admin .scrolyn-admin-wrap input.scrolyn-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--scrolyn-admin-danger); }
+.scrolyn-admin .scrolyn-unit { display: flex; align-items: center; gap: 8px; color: var(--scrolyn-admin-muted); font-size: 13px; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-unit input.scrolyn-input { width: 88px; flex: none; text-align: end; }
+.scrolyn-admin .scrolyn-admin-wrap input[type="number"].scrolyn-input { -moz-appearance: textfield; appearance: textfield; }
+.scrolyn-admin .scrolyn-admin-wrap input[type="number"].scrolyn-input::-webkit-inner-spin-button, .scrolyn-admin .scrolyn-admin-wrap input[type="number"].scrolyn-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* The switch: a real checkbox laid over a drawn pill. */
+.scrolyn-admin .scrolyn-switch { position: relative; display: block; width: 40px; height: 24px; justify-self: start; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-switch input[type="checkbox"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-switch input[type="checkbox"]::before { content: none; }
+.scrolyn-admin .scrolyn-switch__track { position: absolute; inset: 0; border-radius: 12px; background: var(--scrolyn-admin-line-strong); transition: background-color .2s; }
+.scrolyn-admin .scrolyn-switch__track::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform .2s var(--scrolyn-admin-ease); }
+.scrolyn-admin .scrolyn-switch input:checked + .scrolyn-switch__track { background: var(--scrolyn-admin-accent); }
+.scrolyn-admin .scrolyn-switch input:checked + .scrolyn-switch__track::after { transform: translateX( 16px ); }
+.scrolyn-admin .scrolyn-switch input:focus-visible + .scrolyn-switch__track { outline: 2px solid var(--scrolyn-admin-accent); outline-offset: 2px; }
+[dir="rtl"] .scrolyn-admin .scrolyn-switch input:checked + .scrolyn-switch__track::after { transform: translateX( -16px ); }
+/* Deleting data is destructive: that switch is on in the danger colour. */
+.scrolyn-admin #scrolyn-delete_data:checked + .scrolyn-switch__track { background: var(--scrolyn-admin-danger); }
+.scrolyn-admin #scrolyn-delete_data:focus-visible + .scrolyn-switch__track { outline-color: var(--scrolyn-admin-danger); }
+
+/* Buttons. */
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-height: 0; padding: 0 13px; margin: 0; border-radius: var(--scrolyn-admin-r-field); border: 0; background: var(--scrolyn-admin-field); color: var(--scrolyn-admin-fg); font: 500 13px/1 var(--scrolyn-admin-font-head); white-space: nowrap; text-decoration: none; cursor: pointer; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn:hover { box-shadow: inset 0 0 0 1px var(--scrolyn-admin-field-hover); color: var(--scrolyn-admin-fg); }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn:focus { box-shadow: 0 0 0 3px var(--scrolyn-admin-accent-soft); outline: none; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn:focus-visible { outline: 2px solid var(--scrolyn-admin-accent); outline-offset: 2px; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn.scrolyn-primary { background: var(--scrolyn-admin-accent); color: var(--scrolyn-admin-accent-fg); }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn.scrolyn-primary:hover { box-shadow: none; filter: brightness(1.08); color: var(--scrolyn-admin-accent-fg); }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn.scrolyn-ghost { background: transparent; color: var(--scrolyn-admin-muted); }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn.scrolyn-ghost:hover { background: var(--scrolyn-admin-field); color: var(--scrolyn-admin-fg); box-shadow: none; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-btn[disabled] { opacity: .6; cursor: default; }
+
+/* Get Pro: outlined in the Pro gradient, the sparkle filled with it. */
+.scrolyn-admin .scrolyn-pro-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-pro-btn { border: 1.5px solid transparent; background: linear-gradient(var(--scrolyn-admin-surface), var(--scrolyn-admin-surface)) padding-box, linear-gradient(100deg, #f08a3c, #e0559a 40%, #8b6cf0 72%, #2065f5) border-box; box-shadow: 0 1px 2px rgb(29 25 25 / .06), 0 4px 14px -8px rgb(224 85 154 / .55); transition: box-shadow .15s ease; }
+.scrolyn-admin .scrolyn-admin-wrap .scrolyn-pro-btn:hover { box-shadow: 0 1px 2px rgb(29 25 25 / .06), 0 6px 18px -8px rgb(139 108 240 / .7); filter: none; }
+.scrolyn-admin .scrolyn-pro-crown .scrolyn-ic { fill: url(#scrolyn-pro-grad); }
+
+/* The notice: a toast at the bottom of the window, in a live region. The admin
+   kit puts it straight under .scrolyn-admin, outside the page's wrapper, so it
+   carries what it would inherit from the wrapper (box-sizing, font smoothing) and
+   its close button is not scoped to the wrapper. */
+.scrolyn-admin .scrolyn-toasts, .scrolyn-admin .scrolyn-toasts *, .scrolyn-admin .scrolyn-toasts *::before, .scrolyn-admin .scrolyn-toasts *::after { box-sizing: border-box; }
+.scrolyn-admin .scrolyn-toasts { position: fixed; z-index: 100000; inset-inline: 16px; bottom: 24px; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.scrolyn-admin .scrolyn-toasts:empty { display: none; }
+.scrolyn-admin .scrolyn-toast { display: flex; gap: 10px; align-items: flex-start; background: var(--scrolyn-admin-fg); color: var(--scrolyn-admin-bg); padding: 10px 14px; border-radius: 10px; font: 500 13px/1.4 var(--scrolyn-admin-font-head); box-shadow: var(--scrolyn-admin-shadow-pop); max-width: min(520px, calc(100vw - 32px)); pointer-events: auto; }
+.scrolyn-admin .scrolyn-toast .scrolyn-ic { --scrolyn-is: 16px; margin-top: 1px; }
+.scrolyn-admin .scrolyn-toast ul { margin: 4px 0 0; padding: 0; list-style: none; font-weight: 400; }
+.scrolyn-admin .scrolyn-toast--error .scrolyn-ic { color: #ff9aa8; }
+.scrolyn-admin .scrolyn-toast--success .scrolyn-ic { color: #6fcf8f; }
+.scrolyn-admin .scrolyn-toast--info .scrolyn-ic { color: #8fb0ff; }
+.scrolyn-admin .scrolyn-toasts .scrolyn-toast__x { margin: -2px -6px -2px 4px; padding: 0; width: 24px; height: 24px; display: grid; place-items: center; flex: none; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; opacity: .8; }
+.scrolyn-admin .scrolyn-toasts .scrolyn-toast__x:hover, .scrolyn-admin .scrolyn-toasts .scrolyn-toast__x:focus-visible { opacity: 1; background: rgb(255 255 255 / .16); }
+.scrolyn-admin .scrolyn-toasts .scrolyn-toast__x:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+@media ( prefers-reduced-motion: no-preference ) {
+	.scrolyn-admin .scrolyn-toast { animation: scrolyn-toast-in .32s var(--scrolyn-admin-ease) backwards; }
+	@keyframes scrolyn-toast-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+}
+
+/* Phones and narrow windows: the header wraps, each control sits under its label. */
+@media ( max-width: 782px ) {
+	.scrolyn-admin .scrolyn-admin-wrap { margin-top: 12px; padding: 0 4px; }
+	.scrolyn-admin .scrolyn-shead { flex-wrap: wrap; }
+	.scrolyn-admin .scrolyn-srow { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.scrolyn-admin .scrolyn-switch__track, .scrolyn-admin .scrolyn-switch__track::after, .scrolyn-admin .scrolyn-pro-btn { transition: none; }
+}
